@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "case_id": "example-compartment-legend",
+  "figure_title": "Example: receptor-to-transcription with a colour legend (synthetic, not a real pathway)",
+  "sources": [
+    {
+      "source_id": "SRC-EXAMPLE",
+      "filename": "example_source.md",
+      "source_type": "synthetic_software_fixture",
+      "note": "Every label and number here is invented to exercise the pipeline. Do not cite this file."
+    }
+  ],
+  "compartments": [
+    {"compartment_id": "PM", "label": "Plasma membrane", "order": 0},
+    {"compartment_id": "CYTO", "label": "Cytosol", "order": 1},
+    {"compartment_id": "NUC", "label": "Nucleus", "order": 2}
+  ],
+  "legend": {
+    "title": "Fold change (synthetic encoding)",
+    "entries": [
+      {"fill": "#2c7bb6", "label": "down (fold change <= 0.5)", "stroke": "#2c7bb6"},
+      {"fill": "#d7191c", "label": "up (fold change >= 2)", "stroke": "#d7191c"}
+    ]
+  },
+  "entities": [
+    {
+      "entity_id": "RECEPTOR_X", "label": "Receptor X", "entity_type": "receptor",
+      "species": "synthetic", "compartment_id": "PM",
+      "style": {"fill": "#2c7bb6", "stroke": "#2c7bb6"},
+      "evidence": {"source_id": "SRC-EXAMPLE", "locator": "fixture line 1", "excerpt": "Example: Receptor X spans the plasma membrane."}
+    },
+    {
+      "entity_id": "KINASE_Y", "label": "Kinase Y", "entity_type": "protein",
+      "species": "synthetic", "compartment_id": "CYTO",
+      "style": {"fill": "#d7191c", "stroke": "#d7191c"},
+      "evidence": {"source_id": "SRC-EXAMPLE", "locator": "fixture line 2", "excerpt": "Example: Kinase Y is phosphorylated downstream of Receptor X."}
+    },
+    {
+      "entity_id": "TF_Z", "label": "Transcription factor Z", "entity_type": "protein",
+      "species": "synthetic", "compartment_id": "NUC",
+      "style": {"fill": "#d7191c", "stroke": "#d7191c"},
+      "evidence": {"source_id": "SRC-EXAMPLE", "locator": "fixture line 3", "excerpt": "Example: factor Z is activated in the nucleus."}
+    },
+    {
+      "entity_id": "GENE_W", "label": "Gene W", "entity_type": "gene",
+      "species": "synthetic", "compartment_id": "NUC",
+      "evidence": {"source_id": "SRC-EXAMPLE", "locator": "fixture line 4", "excerpt": "Example: factor Z drives transcription of Gene W."}
+    },
+    {
+      "entity_id": "LIGAND_L", "label": "Ligand L", "entity_type": "ligand",
+      "species": "synthetic", "compartment_id": null,
+      "evidence": {"source_id": "SRC-EXAMPLE", "locator": "fixture line 5", "excerpt": "Example: Ligand L binds Receptor X; its compartment is not stated, so it stays unspecified."}
+    }
+  ],
+  "interactions": [
+    {
+      "interaction_id": "INT_L_R", "subject_id": "LIGAND_L", "object_id": "RECEPTOR_X",
+      "relation_type": "binding", "directionality": "undirected", "regulatory_sign": "neutral",
+      "label": "binding",
+      "evidence": {"source_id": "SRC-EXAMPLE", "locator": "fixture line 5", "excerpt": "Example: Ligand L binds Receptor X."}
+    },
+    {
+      "interaction_id": "INT_R_Y", "subject_id": "RECEPTOR_X", "object_id": "KINASE_Y",
+      "relation_type": "phosphorylation", "directionality": "directed", "regulatory_sign": "neutral",
+      "label": "P",
+      "evidence": {"source_id": "SRC-EXAMPLE", "locator": "fixture line 2", "excerpt": "Example: Receptor X signalling leads to Kinase Y phosphorylation; the functional consequence is not stated."}
+    },
+    {
+      "interaction_id": "INT_Y_Z", "subject_id": "KINASE_Y", "object_id": "TF_Z",
+      "relation_type": "activation", "directionality": "directed", "regulatory_sign": "positive",
+      "label": "activates",
+      "evidence": {"source_id": "SRC-EXAMPLE", "locator": "fixture line 3", "excerpt": "Example: Kinase Y activates factor Z."}
+    },
+    {
+      "interaction_id": "INT_Z_W", "subject_id": "TF_Z", "object_id": "GENE_W",
+      "relation_type": "transcriptional_activation", "directionality": "directed", "regulatory_sign": "positive",
+      "label": "transcription",
+      "evidence": {"source_id": "SRC-EXAMPLE", "locator": "fixture line 4", "excerpt": "Example: factor Z activates transcription of Gene W."}
+    }
+  ],
+  "unresolved_items": []
+}

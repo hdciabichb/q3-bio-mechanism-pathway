@@ -1,0 +1,45 @@
+Command: python -m unittest discover -s tests -v
+Exit code: 0
+Environment: Windows, Python 3.13.14
+Recorded: 2026-12-10 (scoring-rule review pass)
+
+test_list_shaped_contract_fields_are_kept (test_layout_and_contract.ContractResultTests.test_list_shaped_contract_fields_are_kept) ... ok
+test_skeleton_then_check (test_layout_and_contract.ContractResultTests.test_skeleton_then_check) ... ok
+test_cjk_labels_use_cjk_first_font_stack (test_layout_and_contract.LayoutTests.test_cjk_labels_use_cjk_first_font_stack) ... ok
+test_cjk_line_does_not_start_with_closing_bracket (test_layout_and_contract.LayoutTests.test_cjk_line_does_not_start_with_closing_bracket) ... ok
+test_declared_compartment_order_is_respected (test_layout_and_contract.LayoutTests.test_declared_compartment_order_is_respected) ... ok
+test_feedback_loop_rank_is_not_collapsed (test_layout_and_contract.LayoutTests.test_feedback_loop_rank_is_not_collapsed) ... ok
+test_parallel_edges_between_same_pair_are_separated (test_layout_and_contract.LayoutTests.test_parallel_edges_between_same_pair_are_separated) ... ok
+test_unresolved_entity_is_marked_dashed (test_layout_and_contract.LayoutTests.test_unresolved_entity_is_marked_dashed) ... ok
+test_missing_legend_coverage_is_an_error (test_layout_and_contract.LegendAndSvgTests.test_missing_legend_coverage_is_an_error) ... ok
+test_undirected_binding_has_no_arrowhead (test_layout_and_contract.LegendAndSvgTests.test_undirected_binding_has_no_arrowhead) ... ok
+test_unused_legend_entry_is_an_error (test_layout_and_contract.LegendAndSvgTests.test_unused_legend_entry_is_an_error) ... ok
+test_chain_reports_why_every_backend_failed (test_layout_and_contract.RendererChainTests.test_chain_reports_why_every_backend_failed) ... ok
+test_build_svg_and_validate_mapping (test_pipeline.PipelineTests.test_build_svg_and_validate_mapping) ... ok
+test_svg_extra_edge_is_detected (test_pipeline.PipelineTests.test_svg_extra_edge_is_detected) ... ok
+test_unresolved_edge_is_not_rendered (test_pipeline.PipelineTests.test_unresolved_edge_is_not_rendered) ... ok
+test_declared_but_empty_compartment_is_not_drawn (test_routing_and_semantics.CompartmentTests.test_declared_but_empty_compartment_is_not_drawn) ... ok
+test_unlocalized_entities_are_not_drawn_below_the_nucleus (test_routing_and_semantics.CompartmentTests.test_unlocalized_entities_are_not_drawn_below_the_nucleus) ... ok
+test_empty_required_containers_fail_strict (test_routing_and_semantics.ContractStrictnessTests.test_empty_required_containers_fail_strict) ... ok
+test_prose_contract_degrades_instead_of_aborting (test_routing_and_semantics.ContractStrictnessTests.test_prose_contract_degrades_instead_of_aborting) ... ok
+test_required_list_contract_is_understood (test_routing_and_semantics.ContractStrictnessTests.test_required_list_contract_is_understood) ... ok
+test_edge_key_lists_only_the_classes_drawn (test_routing_and_semantics.EdgeSemanticsTests.test_edge_key_lists_only_the_classes_drawn) ... ok
+test_negative_modification_is_not_an_activation_arrow (test_routing_and_semantics.EdgeSemanticsTests.test_negative_modification_is_not_an_activation_arrow) ... ok
+test_plain_activation_stays_a_solid_arrow (test_routing_and_semantics.EdgeSemanticsTests.test_plain_activation_stays_a_solid_arrow) ... ok
+test_pure_modification_uses_the_open_arrowhead (test_routing_and_semantics.EdgeSemanticsTests.test_pure_modification_uses_the_open_arrowhead) ... ok
+test_edge_is_rerouted_around_an_intermediate_node (test_routing_and_semantics.RoutingTests.test_edge_is_rerouted_around_an_intermediate_node) ... ok
+test_validator_rejects_a_stroke_through_a_node (test_routing_and_semantics.RoutingTests.test_validator_rejects_a_stroke_through_a_node) ... ok
+test_duplicate_entity_id_fails (test_validate_graph.GraphValidationTests.test_duplicate_entity_id_fails) ... ok
+test_phosphorylation_not_auto_activation (test_validate_graph.GraphValidationTests.test_phosphorylation_not_auto_activation) ... ok
+test_synthetic_graph_valid (test_validate_graph.GraphValidationTests.test_synthetic_graph_valid) ... ok
+test_unknown_edge_target_fails (test_validate_graph.GraphValidationTests.test_unknown_edge_target_fails) ... ok
+test_unresolved_direction_warns (test_validate_graph.GraphValidationTests.test_unresolved_direction_warns) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 4.238s
+
+OK
+
+These are offline unit tests on synthetic fixtures. They prove structure,
+routing/semantics regressions and contract handling, not biological correctness
+or visual quality.

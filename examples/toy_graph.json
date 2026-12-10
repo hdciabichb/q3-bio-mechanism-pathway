@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "case_id": "synthetic-demo-only",
+  "sources": [
+    {
+      "source_id": "SRC-DEMO",
+      "filename": "toy_source.md",
+      "source_type": "synthetic_software_fixture"
+    }
+  ],
+  "compartments": [
+    {
+      "compartment_id": "CYTO",
+      "label": "Fictional compartment"
+    }
+  ],
+  "entities": [
+    {
+      "entity_id": "PROTEIN_A",
+      "label": "Protein A",
+      "entity_type": "protein",
+      "species": "not_specified",
+      "compartment_id": "CYTO",
+      "aliases": [],
+      "evidence": {
+        "source_id": "SRC-DEMO",
+        "locator": "Synthetic statement, paragraph 1",
+        "excerpt": "In this fictional example, Protein A positively regulates Protein B."
+      }
+    },
+    {
+      "entity_id": "PROTEIN_B",
+      "label": "Protein B",
+      "entity_type": "protein",
+      "species": "not_specified",
+      "compartment_id": "CYTO",
+      "aliases": [],
+      "evidence": {
+        "source_id": "SRC-DEMO",
+        "locator": "Synthetic statement, paragraph 1",
+        "excerpt": "In this fictional example, Protein A positively regulates Protein B."
+      }
+    }
+  ],
+  "interactions": [
+    {
+      "interaction_id": "INT_A_B",
+      "subject_id": "PROTEIN_A",
+      "object_id": "PROTEIN_B",
+      "relation_type": "activation",
+      "directionality": "directed",
+      "regulatory_sign": "positive",
+      "label": "activation",
+      "evidence": {
+        "source_id": "SRC-DEMO",
+        "locator": "Synthetic statement, paragraph 1",
+        "excerpt": "In this fictional example, Protein A positively regulates Protein B."
+      }
+    }
+  ],
+  "unresolved_items": []
+}

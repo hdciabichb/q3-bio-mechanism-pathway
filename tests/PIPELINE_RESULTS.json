@@ -1,0 +1,17 @@
+[
+  {
+    "command": "python scripts/validate_graph.py examples/toy_graph.json",
+    "exit_code": 0,
+    "stdout": "PASS: graph structure valid; 2 entities, 1 interactions"
+  },
+  {
+    "command": "python scripts/build_pathway.py examples/toy_graph.json --out examples/toy_pathway.svg --report examples/toy_build_report.json",
+    "exit_code": 0,
+    "stdout": "SVG written: examples\\toy_pathway.svg\nEntities: 2; interactions drawn: 1; unresolved omitted: 0"
+  },
+  {
+    "command": "python scripts/validate_svg.py examples/toy_pathway.svg --graph examples/toy_graph.json --report examples/toy_svg_validation.json",
+    "exit_code": 0,
+    "stdout": "PASS: SVG XML, graph mapping and legend checks passed (0 errors, 0 warnings)"
+  }
+]

@@ -1,0 +1,4 @@
+Files: 35 / 50
+Total: 228102 / 2097152 bytes
+Largest: 47434 / 512000 bytes
+PASS: package file limits and UTF-8 checks passed

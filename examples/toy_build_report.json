@@ -1,0 +1,45 @@
+{
+  "case_id": "synthetic-demo-only",
+  "drawn_entity_ids": [
+    "PROTEIN_A",
+    "PROTEIN_B"
+  ],
+  "drawn_interaction_ids": [
+    "INT_A_B"
+  ],
+  "omitted_unresolved_interaction_ids": [],
+  "unresolved_entity_ids": [],
+  "truncated_label_ids": [],
+  "lane_order": [
+    "CYTO"
+  ],
+  "omitted_empty_compartments": [],
+  "unlocalized_entities": [],
+  "rerouted_to_avoid_nodes": [],
+  "still_crossing_nodes": [],
+  "edge_labels_moved": [],
+  "edge_label_collisions_unresolved": [],
+  "edge_classes": [
+    "activation"
+  ],
+  "edge_key_drawn": false,
+  "legend_entries": 0,
+  "entity_fill_colors": [],
+  "canvas": {
+    "width": 900,
+    "height": 314,
+    "node_width": 200,
+    "columns": 2
+  },
+  "print_density": {
+    "natural_size_inch": [
+      9.38,
+      3.27
+    ],
+    "font_pt_at_180mm": 7.37,
+    "threshold_pt": 5.0,
+    "below_threshold": false
+  },
+  "layout": "deterministic layered SCC condensation; declared compartment lanes",
+  "note": "SVG generation does not independently establish biological truth."
+}

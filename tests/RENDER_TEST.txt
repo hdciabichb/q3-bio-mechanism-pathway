@@ -1,0 +1,38 @@
+Renderer smoke test on the synthetic fixture (not an official case).
+Date: 2026-12-10 (review pass)  |  Windows, Python 3.13.14
+
+Available backends on this machine (probed, not assumed):
+  python:resvg_py: True
+  python:cairosvg: import fails (cairocffi cannot load the native cairo-2 library)
+  python:fitz: True
+  python:PIL: True
+  python:svglib: True
+  python:reportlab: True
+  exe:inkscape: False
+  exe:rsvg-convert: False
+  exe:resvg: False
+  exe:msedge (on PATH): False
+  -- Edge is nonetheless present at
+     C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe
+     render_svg.py probes that Windows path explicitly, which is why the PDF
+     below came from a headless browser even though `which msedge` fails.
+  exe:chrome: False
+
+Command: python scripts/render_svg.py examples/toy_pathway.svg
+           --png <tmp>/toy300.png --pdf <tmp>/toy300.pdf --dpi 300 --check
+Exit code: 0
+PNG: toy300.png (38715 bytes) via resvg-py
+PDF: toy300.pdf (51905 bytes) via headless-browser
+  note: 2 renderer(s) unavailable or failing before headless-browser
+PNG check: 2812x982 px, ink_ratio=0.1042
+PDF check: pages=1, size_pt=675.1x235.9, text_chars=101,
+           fonts=['', 'AAAAAA+MicrosoftYaHei-Bold', 'BAAAAA+MicrosoftYaHei']
+PASS: requested exports written by a real renderer
+
+CairoSVG is installed but its native libcairo is absent, so it is reported as
+unavailable rather than counted as a working exporter. Inkscape and
+rsvg-convert are not installed on this machine; the evaluation container may
+differ, which is why the chain reports the backend that actually ran.
+
+The 300 dpi request produced 2812x982 px for a 900x314 px canvas
+(900 * 300/96 = 2812.5), so the dpi conversion is honoured rather than skipped.

@@ -1,0 +1,8 @@
+{
+  "svg": "examples\\toy_pathway.svg",
+  "graph": "examples\\toy_graph.json",
+  "crossing_check": true,
+  "valid": true,
+  "errors": [],
+  "warnings": []
+}

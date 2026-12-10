@@ -1,0 +1,345 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:bio-mechanism-graph:schema:1.0",
+  "title": "Biological mechanism graph",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "case_id",
+    "sources",
+    "compartments",
+    "entities",
+    "interactions",
+    "unresolved_items"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "case_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "source_id",
+          "filename",
+          "source_type"
+        ],
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "filename": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_type": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "compartments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "compartment_id",
+          "label"
+        ],
+        "properties": {
+          "compartment_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "order": {
+            "type": "integer",
+            "description": "Stacking order of the compartment band; lower values are drawn higher."
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "entities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "entity_id",
+          "label",
+          "entity_type",
+          "evidence"
+        ],
+        "properties": {
+          "entity_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "entity_type": {
+            "type": "string",
+            "minLength": 1,
+            "enum": [
+              "biological_process",
+              "cell_type",
+              "compartment",
+              "complex",
+              "drug",
+              "enzyme",
+              "gene",
+              "ligand",
+              "metabolite",
+              "organ",
+              "other",
+              "outcome",
+              "phenotype",
+              "process",
+              "protein",
+              "receptor",
+              "rna",
+              "small_molecule",
+              "tissue",
+              "transcript"
+            ]
+          },
+          "species": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "compartment_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "evidence": {
+            "$ref": "#/$defs/evidence"
+          },
+          "style": {
+            "type": "object",
+            "description": "Optional visual encoding, e.g. fill by expression value.",
+            "properties": {
+              "fill": {
+                "type": "string"
+              },
+              "stroke": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "resolution_status": {
+            "enum": [
+              "resolved",
+              "ambiguous",
+              "unresolved"
+            ]
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "interactions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "interaction_id",
+          "subject_id",
+          "object_id",
+          "relation_type",
+          "directionality",
+          "regulatory_sign",
+          "evidence"
+        ],
+        "properties": {
+          "interaction_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "subject_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "object_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "relation_type": {
+            "type": "string",
+            "minLength": 1,
+            "enum": [
+              "activation",
+              "association",
+              "binding",
+              "catalysis",
+              "cleavage",
+              "degradation",
+              "dependency",
+              "dephosphorylation",
+              "inhibition",
+              "internalization",
+              "other",
+              "phosphorylation",
+              "recruitment",
+              "secretion",
+              "transcriptional_activation",
+              "transcriptional_repression",
+              "translocation",
+              "transport",
+              "ubiquitination",
+              "uptake"
+            ]
+          },
+          "directionality": {
+            "enum": [
+              "directed",
+              "undirected",
+              "unresolved"
+            ]
+          },
+          "regulatory_sign": {
+            "enum": [
+              "positive",
+              "negative",
+              "neutral",
+              "not_applicable",
+              "unknown"
+            ]
+          },
+          "functional_effect_evidence": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "from_compartment": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "to_compartment": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "label": {
+            "type": "string"
+          },
+          "evidence": {
+            "$ref": "#/$defs/evidence"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "unresolved_items": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "legend": {
+      "description": "Optional data-encoding legend. Every entry must be used by at least one entity fill, and every encoded entity fill must appear here.",
+      "oneOf": [
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/legendEntry"
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "entries"
+          ],
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "entries": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/legendEntry"
+              }
+            }
+          },
+          "additionalProperties": true
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "required": [
+        "source_id",
+        "locator",
+        "excerpt"
+      ],
+      "properties": {
+        "source_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "excerpt": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": true
+    },
+    "legendEntry": {
+      "type": "object",
+      "required": [
+        "label"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fill": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+        },
+        "stroke": {
+          "type": "string"
+        },
+        "dashed": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": true
+}

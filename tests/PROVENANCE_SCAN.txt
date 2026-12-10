@@ -1,0 +1,20 @@
+Scan scope: all package text files, before packaging.
+
+Patterns searched (case-insensitive):
+  - local absolute paths: "/mnt/data", "/opt/pyvenv", "C:////Users", "D:////", "E:////"
+  - earlier author/handle markers: "hehe", "hjxntx"
+  - personal identifiers: name/student-id/e-mail/QQ/WeChat patterns
+  - other challenge ids: challenge-########, ppt-########, graphical-abstract-####
+  - leftover markers: TODO / FIXME / XXX
+  - encoding: every file decoded as UTF-8, NUL bytes rejected
+
+Result after the fixes listed in DEVELOPMENT_LOG.md: no matches for any of the
+first three groups; the only challenge id present is this task's own
+challenge-83d4f050; "todo" appears only as a data value in
+scripts/contract_result.py (placeholder detection) and as an example filename in
+SKILL.md; every file decodes as UTF-8.
+
+Fixed during this pass: three files that carried the earlier draft's build
+environment (/mnt/data/... paths) or referenced a previous author's cleanup were
+regenerated from this machine's real runs, and the provenance notice was
+rewritten for this author.
